@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تهنئة العيد - سعد بن يحيي ال بويت الفضلي</title>
+    <!-- خطوط جوجل فخمة (عارف رقعة للأسماء والعناوين، وتجوال/كايرو للنصوص) -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;800&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold-light: #F9F0D0;
+            --gold-main: #D4AF37;
+            --gold-dark: #AA7E1A;
+            --bg-dark: #0A192F;
+            --bg-darker: #020C1B;
+            --text-light: #E6F1FF;
+            --text-muted: #8892B0;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-darker);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.05), transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.08), transparent 50%);
+            color: var(--text-light);
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            min-height: 100vh;
+            /* استخدمنا 100dvh لمتصفحات الجوال الحديثة حتى نتفادى مشكلة شريط العنوان */
+            min-height: 100dvh; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 35px; /* لمساحة العلامة التجارية */
+        }
+
+        /* حاوية البطاقة بتأثير زجاجي فخم */
+        .card {
+            background: rgba(10, 25, 47, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 24px;
+            padding: 35px 25px 25px;
+            margin: 45px 15px 15px 15px; /* رفعنا الهامش العلوي عشان الشعار ما يطلع برا الشاشة */
+            max-width: 440px;
+            width: 92%;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            z-index: 10;
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            position: relative;
+            text-align: center;
+        }
+
+        /* نقوش زوايا البطاقة ذهبية */
+        .corner-decoration {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            border: 2px solid var(--gold-main);
+            opacity: 0.5;
+            transition: all 0.5s ease;
+        }
+        .corner-top-right { top: 12px; right: 12px; border-bottom: none; border-left: none; border-top-right-radius: 12px; }
+        .corner-top-left { top: 12px; left: 12px; border-bottom: none; border-right: none; border-top-left-radius: 12px; }
+        .corner-bottom-right { bottom: 12px; right: 12px; border-top: none; border-left: none; border-bottom-right-radius: 12px; }
+        .corner-bottom-left { bottom: 12px; left: 12px; border-top: none; border-right: none; border-bottom-left-radius: 12px; }
+
+        /* الشعار - تصغيره قليلاً وضبط المسافة */
+        .logo-image {
+            max-width: 130px;
+            max-height: 130px;
+            object-fit: contain;
+            display: block;
+            margin: -80px auto 10px auto;
+            z-index: 20;
+            position: relative;
+            filter: drop-shadow(0 8px 15px rgba(212, 175, 55, 0.2));
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* العناوين والخطوط */
+        h1 {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.8rem;
+            margin: 0 0 5px 0;
+            background: linear-gradient(to right, var(--gold-light), var(--gold-main), var(--gold-light));
+            -webkit-background-clip: text;
+            background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            color: var(--gold-main);
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+            font-weight: 700;
+        }
+
+        .greeting {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            line-height: 1.7;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .guest-name {
+            color: var(--gold-main);
+            font-family: 'Aref Ruqaa', serif;
+            font-weight: 700;
+            font-size: 2.4rem;
+            display: block;
+            margin: 10px 0;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            animation: subtlePulse 3s infinite ease-in-out;
+            letter-spacing: 1px;
+        }
+
+        .sender {
+            font-size: 1rem;
+            margin-top: 20px;
+            padding-top: 15px;
+            position: relative;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .sender::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25%;
+            right: 25%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold-main), transparent);
+            opacity: 0.4;
+        }
+        
+        .sender strong {
+            color: var(--gold-light);
+            font-size: 1.8rem;
+            display: block;
+            margin-top: 5px;
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);
+        }
+
+        .highlight-name {
+            font-family: 'Amiri', serif;
+            color: var(--gold-main);
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 0 4px;
+            text-shadow: 0 1px 3px rgba(212, 175, 55, 0.2);
+        }
+
+        /* منطقة إنشاء الرابط */
+        .action-area {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .action-area h3 {
+            font-size: 0.95rem;
+            color: var(--gold-light);
+            margin: 0 0 10px 0;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: var(--gold-light);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .name-input::placeholder {
+            color: rgba(230, 241, 255, 0.2);
+        }
+
+        .name-input:focus {
+            border-color: var(--gold-main);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* الماركة التجارية (للمبرمج) */
+        .developer-mark {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5); /* ألوان أوضح */
+            font-family: 'Segoe UI', Arial, sans-serif;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 50; /* تأكيد قابلية الضغط */
+        }
+
+        .developer-mark:hover {
+            color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .developer-mark span {
+            color: rgba(212, 175, 55, 0.8);
+            font-weight: 600;
+        }
+
+        .developer-mark i {
+            color: #25D366;
+            margin: 0 4px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .developer-mark:hover i {
+            opacity: 1;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(212, 175, 55, 0.95);
+            backdrop-filter: blur(5px);
+            color: var(--bg-darker);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes subtlePulse {
+            0% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+            100% { opacity: 0.9; transform: scale(1); }
+        }
+        
+        /* توافق أقوى ومثالي مع الجوال بجميع مقاساته */
+        @media (max-width: 576px) {
+            body { padding-bottom: 40px; }
+            .card { 
+                padding: 30px 20px 20px; 
+                width: 92%; 
+                margin: 40px 10px 15px; 
+                border-radius: 20px;
+            }
+            .logo-image { 
+                max-width: 110px; 
+                max-height: 110px; 
+                margin: -75px auto 10px auto; 
+            }
+            h1 { font-size: 2.3rem; margin-bottom: 5px; }
+            .guest-name { font-size: 2rem; margin: 10px 0; }
+            .action-area { padding: 15px 12px; margin-top: 20px; }
+            .btn { padding: 12px 10px; font-size: 0.95rem; }
+            .greeting { margin: 15px 0; font-size: 1.05rem; line-height: 1.6; }
+            .sender { margin-top: 20px; padding-top: 15px; font-size: 0.95rem;}
+            .sender strong { font-size: 1.5rem; }
+        }
+        
+        /* شاشات الجوال الصغيرة جداً (مثل آيفون SE) */
+        @media (max-width: 380px) {
+            .card { padding: 25px 15px 15px; width: 95%; margin: 35px 8px 10px; }
+            .logo-image { max-width: 95px; max-height: 95px; margin: -60px auto 5px auto; }
+            h1 { font-size: 2rem; }
+            .guest-name { font-size: 1.8rem; margin: 5px 0; }
+            .action-area { padding: 10px; margin-top: 15px; }
+            .btn { padding: 10px; font-size: 0.9rem; }
+            .greeting { margin: 10px 0; font-size: 1rem; }
+            .sender { margin-top: 15px; padding-top: 10px;}
+            .developer-mark { font-size: 0.75rem; bottom: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- زوايا زخرفية -->
+        <div class="corner-decoration corner-top-right"></div>
+        <div class="corner-decoration corner-top-left"></div>
+        <div class="corner-decoration corner-bottom-right"></div>
+        <div class="corner-decoration corner-bottom-left"></div>
+
+        <h1>عِيدُكُم مُبَارَك</h1>
+        
+        <div class="greeting">
+            <span id="nameDisplay" class="guest-name"></span>
+            بأسمى آيات الود والتقدير، يتقدم إليكم <span class="highlight-name">سعد بن يحيي ال بويت الفضلي</span> بأزكى التهاني وأطيب التبريكات بمناسبة حلول العيد السعيد.
+            <br><br>
+            سائلين المولى عز وجل أن يتقبل مجيب الدعوات صالح أعمالكم، وأن يعيده علينا وعليكم بالخـير واليُمـن والبركـات.
+        </div>
+        
+        <div class="sender">
+            وكل عام وأنتم بخير<br>
+            <strong>سعد بن يحيي ال بويت الفضلي</strong>
+        </div>
+
+        <!-- أداة توليد الرابط والمشاركة -->
+        <div class="action-area" id="actionArea">
+            <h3>أرسل تهنئة مخصصة فخمة باسم من تحب:</h3>
+            <div class="input-group">
+                <input type="text" id="recipientName" class="name-input" placeholder="اكتب اسم الشخص هنا..." autocomplete="off">
+                <button id="btnWhatsapp" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> إرسال التهئنة عبر واتساب
+                </button>
+                <button id="btnCopy" class="btn btn-copy">
+                    <i class="fas fa-link"></i> نسخ الرابط المخصص
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- بصمة المبرمج -->
+    <a href="https://wa.me/201128845254" target="_blank" class="developer-mark">
+        Developed by <span>Mahmoud Atta</span> | <i class="fab fa-whatsapp"></i> 01128845254
+    </a>
+
+    <!-- إشعار عند النسخ -->
+    <div id="toast" class="toast"><i class="fas fa-check-circle"></i> تم نسخ الرابط بنجاح!</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            let nameFromUrl = urlParams.get('name');
+            const displayElement = document.getElementById('nameDisplay');
+            
+            if (nameFromUrl) {
+                nameFromUrl = nameFromUrl.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                displayElement.innerHTML = nameFromUrl;
+            } else {
+                displayElement.innerHTML = "أحبابنا الكرام";
+            }
+
+            const recipientInput = document.getElementById('recipientName');
+            const btnWhatsapp = document.getElementById('btnWhatsapp');
+            const btnCopy = document.getElementById('btnCopy');
+            const toast = document.getElementById('toast');
+
+            recipientInput.addEventListener('input', () => {
+                const nameValue = recipientInput.value.trim();
+                if (nameValue) {
+                    displayElement.innerHTML = nameValue.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                } else {
+                    displayElement.innerHTML = nameFromUrl ? nameFromUrl : "أحبابنا الكرام";
+                }
+            });
+
+            function getCustomUrl() {
+                const nameValue = recipientInput.value.trim();
+                const baseUrl = window.location.origin + window.location.pathname; 
+                if (nameValue === "") return baseUrl;
+                return baseUrl + "?name=" + encodeURIComponent(nameValue);
+            }
+
+            btnWhatsapp.addEventListener('click', (e) => {
+                e.preventDefault();
+                const customUrl = getCustomUrl();
+                const nameValue = recipientInput.value.trim();
+                
+                let shareText = nameValue 
+                    ? `تهنئة خاصة لك يا ${nameValue} بمناسبة العيد من سعد بن يحيي ال بويت الفضلي ✨🌙\nلرؤية التهنئة المخصصة لك، افتح الرابط:\n${customUrl}`
+                    : `تهنئة العيد من سعد بن يحيي ال بويت الفضلي ✨🌙\nلرؤية التهنئة، افتح الرابط:\n${customUrl}`;
+                
+                window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
+            });
+
+            btnCopy.addEventListener('click', (e) => {
+                e.preventDefault();
+                const customUrl = getCustomUrl();
+                
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(customUrl).then(() => {
+                        toast.classList.add('show');
+                        setTimeout(() => toast.classList.remove('show'), 3000);
+                    }).catch(() => {
+                        prompt("انسخ الرابط المخصص من هنا:", customUrl);
+                    });
+                } else {
+                    prompt("انسخ الرابط المخصص من هنا:", customUrl);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
